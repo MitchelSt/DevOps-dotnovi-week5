@@ -54,14 +54,14 @@ jobs:
         run: az acr login --name bdazureteacher
 
       - name: Build Podman image
-        run: podman build -t bdazureteacher.azurecr.io/dotnovi:v2 .
+        run: podman build -t bdazureteacher.azurecr.io/dotnovi:${{ github.sha }} .
 
       - name: Push Podman image
-        run: podman push bdazureteacher.azurecr.io/dotnovi:v2
+        run: podman push bdazureteacher.azurecr.io/dotnovi:${{ github.sha }}
 
       - name: Deploy to Azure Container Apps
         run: |
           az containerapp update \
             --name ca-dotnovi-lab \
             --resource-group rg-devops-teacher \
-            --image bdazureteacher.azurecr.io/dotnovi:v2
+            --image bdazureteacher.azurecr.io/dotnovi:${{ github.sha }}

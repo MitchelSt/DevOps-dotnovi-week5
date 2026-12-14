@@ -28,7 +28,7 @@ jobs:
         run: az acr login --name bdazureteacher
 
       - name: Build Docker image
-        run: docker build -t bdazureteacher.azurecr.io/dotnovi:v1 .
+        run: docker build -t bdazureteacher.azurecr.io/dotnovi:${{ github.sha }} .
 
       - name: Push Docker image
-        run: docker push bdazureteacher.azurecr.io/dotnovi:v1
+        run: docker push bdazureteacher.azurecr.io/dotnovi:${{ github.sha }}
